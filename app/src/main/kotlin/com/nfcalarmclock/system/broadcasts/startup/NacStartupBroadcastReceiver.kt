@@ -34,7 +34,9 @@ class NacStartupBroadcastReceiver
 
 		// Intent action is incorrect
 		if ((intent.action != Intent.ACTION_BOOT_COMPLETED)
-			&& (intent.action != Intent.ACTION_LOCKED_BOOT_COMPLETED))
+			&& (intent.action != Intent.ACTION_LOCKED_BOOT_COMPLETED)
+			&& (intent.action != "android.intent.action.QUICKBOOT_POWERON")
+			&& (intent.action != "com.htc.intent.action.QUICKBOOT_POWERON"))
 		{
 			return@goAsync
 		}

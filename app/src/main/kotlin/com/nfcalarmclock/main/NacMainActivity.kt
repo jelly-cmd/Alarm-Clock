@@ -670,6 +670,11 @@ class NacMainActivity
 			return
 		}
 
+		// Jelly Alarm: reschedule the alarms every time the app is opened, in case the
+		// system dropped them (e.g. the app was force stopped, or the phone did not send
+		// the boot broadcast after a restart)
+		rescheduleAlarms()
+
 		// Setup NFC
 		setupNfcReaderMode()
 		attemptToHandleNfcScanEvent()
@@ -854,6 +859,25 @@ class NacMainActivity
 
 			// Return CONSUMED so that window insets do not propagate down to descendant views
 			WindowInsetsCompat.CONSUMED
+		}
+	}
+
+	/**
+	 * Jelly Alarm: schedule all alarms again with the system.
+	 *
+	 * Active and snoozed alarms are left alone, so that a snooze time is not
+	 * replaced by the normal alarm time.
+	 */
+	private fun rescheduleAlarms()
+	{
+		lifecycleScope.launch {
+
+			val alarms = alarmViewModel.getAllAlarms()
+				.filter { !it.isActive && (it.snoozeCount == 0) }
+
+			NacLog.i("Rescheduling ${alarms.size} alarms")
+			NacScheduler.updateAll(this@NacMainActivity, alarms)
+
 		}
 	}
 

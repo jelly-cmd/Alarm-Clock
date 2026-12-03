@@ -210,6 +210,12 @@
 			<intent-filter>
 				<action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
 			</intent-filter>
+
+			<!-- Jelly Alarm: some phones (e.g. Xiaomi, HTC) send this after a fast restart instead -->
+			<intent-filter>
+				<action android:name="android.intent.action.QUICKBOOT_POWERON" />
+				<action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+			</intent-filter>
 		</receiver>
 
 		<!-- Shutdown active alarms on boot -->
